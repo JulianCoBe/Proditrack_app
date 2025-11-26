@@ -1,0 +1,38 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Providers;
+
+use App\MoonShine\Resources\ProductResource;
+use App\MoonShine\Resources\CategoryResource;
+use App\MoonShine\Resources\SupplierResource;
+use App\MoonShine\Resources\CustomerResource;
+use App\MoonShine\Resources\OrderResource;
+use MoonShine\Contracts\Core\DependencyInjection\CoreContract;
+use MoonShine\Laravel\Providers\MoonShineServiceProvider as ServiceProvider;
+use MoonShine\MenuManager\MenuGroup;
+use MoonShine\MenuManager\MenuItem;
+
+class MoonShineServiceProvider extends ServiceProvider
+{
+    public function boot(): void
+    {
+        parent::boot();
+    }
+
+    protected function menu(): array
+    {
+        return [
+            MenuGroup::make('Gestión de Inventario', [
+                MenuItem::make('Productos', ProductResource::class),
+                MenuItem::make('Categorías', CategoryResource::class),
+                MenuItem::make('Proveedores', SupplierResource::class),
+            ]),
+            MenuGroup::make('Gestión de Ventas', [
+                MenuItem::make('Clientes', CustomerResource::class),
+                MenuItem::make('Pedidos', OrderResource::class),
+            ]),
+        ];
+    }
+}
